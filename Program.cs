@@ -14,14 +14,14 @@ class Program
     {
         board = "123456789".ToCharArray();
 
-        for (int move = 0; move < 9; move++)
+        while (true)
         {
             Print();
             board[ReadMove()] = player;
             if (IsWin()) { Print(); Console.WriteLine("Победил " + player); return; }
+            if (IsDraw()) { Print(); Console.WriteLine("Ничья"); return; }
             player = player == 'X' ? 'O' : 'X';
         }
-        Print();
     }
 
     static void Print()
@@ -51,5 +51,13 @@ class Program
             if (board[lines[i, 0]] == player && board[lines[i, 1]] == player && board[lines[i, 2]] == player)
                 return true;
         return false;
+    }
+
+    static bool IsDraw()
+    {
+        foreach (char c in board)
+            if (c != 'X' && c != 'O')
+                return false;
+        return true;
     }
 }
