@@ -20,6 +20,8 @@ namespace TicTacToe
             {
                 ShowBoard();
                 MakeMove();
+
+                ChangePlayer();
             }
 
             ShowBoard();
@@ -70,6 +72,18 @@ namespace TicTacToe
             }
 
             board[cell - 1] = currentPlayer;
+        }
+
+        static void ChangePlayer()
+        {
+            if (currentPlayer == 'X')
+            {
+                currentPlayer = 'O';
+            }
+            else
+            {
+                currentPlayer = 'X';
+            }
         }
     }
 }
