@@ -18,6 +18,7 @@ class Program
         {
             Print();
             board[ReadMove()] = player;
+            player = player == 'X' ? 'O' : 'X';
         }
         Print();
     }
