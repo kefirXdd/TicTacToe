@@ -21,6 +21,13 @@ namespace TicTacToe
                 ShowBoard();
                 MakeMove();
 
+                if (CheckWin())
+                {
+                    ShowBoard();
+                    Console.WriteLine("Победил игрок " + currentPlayer);
+                    return;
+                }
+
                 ChangePlayer();
             }
 
@@ -84,6 +91,36 @@ namespace TicTacToe
             {
                 currentPlayer = 'X';
             }
+        }
+
+        static bool CheckLine(int a, int b, int c)
+        {
+            if (board[a] == currentPlayer && board[b] == currentPlayer && board[c] == currentPlayer)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        static bool CheckWin()
+        {
+            if (CheckLine(0, 1, 2) || CheckLine(3, 4, 5) || CheckLine(6, 7, 8))
+            {
+                return true;
+            }
+
+            if (CheckLine(0, 3, 6) || CheckLine(1, 4, 7) || CheckLine(2, 5, 8))
+            {
+                return true;
+            }
+
+            if (CheckLine(0, 4, 8) || CheckLine(2, 4, 6))
+            {
+                return true;
+            }
+
+            return false;
         }
     }
 }
