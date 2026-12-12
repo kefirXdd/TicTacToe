@@ -11,12 +11,23 @@ namespace TicTacToe
 
         static void Main(string[] args)
         {
-            PlayGame();
+            string answer = "1";
+
+            while (answer == "1")
+            {
+                PlayGame();
+
+                Console.WriteLine("Сыграть ещё раз? 1 - да, 0 - нет");
+                answer = Console.ReadLine();
+            }
+
+            Console.WriteLine("Игра окончена");
         }
 
         static void PlayGame()
         {
             ClearBoard();
+            currentPlayer = 'X';
 
             while (true)
             {
