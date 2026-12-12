@@ -7,11 +7,18 @@ class Program
 
     static void Main()
     {
-        Game();
+        while (true)
+        {
+            Game();
+            Console.Write("Новая игра? (1 - да, 0 - выход): ");
+            if (Console.ReadLine() != "1")
+                break;
+        }
     }
 
     static void Game()
     {
+        player = 'X';
         board = "123456789".ToCharArray();
 
         while (true)
