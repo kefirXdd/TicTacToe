@@ -16,7 +16,7 @@ namespace TicTacToe
         {
             ClearBoard();
 
-            for (int move = 0; move < 9; move++)
+            while (true)
             {
                 ShowBoard();
                 MakeMove();
@@ -28,10 +28,15 @@ namespace TicTacToe
                     return;
                 }
 
+                if (CheckDraw())
+                {
+                    ShowBoard();
+                    Console.WriteLine("Ничья");
+                    return;
+                }
+
                 ChangePlayer();
             }
-
-            ShowBoard();
         }
 
         static void ClearBoard()
@@ -121,6 +126,19 @@ namespace TicTacToe
             }
 
             return false;
+        }
+
+        static bool CheckDraw()
+        {
+            for (int i = 0; i < 9; i++)
+            {
+                if (board[i] != 'X' && board[i] != 'O')
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
     }
 }
